@@ -50,7 +50,7 @@ export const services: ServiceItem[] = [
   {
     title: 'AI & Workflow Automation',
     description:
-      'Custom AI integrations, automated reporting, and Telegram/WhatsApp notification workflows that save hours of repetitive admin work.',
+      'Custom AI integrations, automated reporting, and Telegram notification workflows that save hours of repetitive admin work.',
     deliverable: 'Custom Scope • High ROI',
   },
 ]
