@@ -9,6 +9,7 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/jetbrains-mono/400.css';
 import Footer from '@components/Footer.astro';
 import Icon from '@components/Icon.astro';
+import { profile } from '../data/profile';
 
 interface Props {
   title: string;
@@ -120,6 +121,20 @@ function isActive(path: string): boolean {
     </main>
 
     <Footer />
+
+    {pageSkin !== 'terminal' && (
+      <a
+        href={profile.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        class="fixed bottom-5 right-5 z-40 md:hidden inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium shadow-lg transition-transform active:scale-95"
+        style="background-color: var(--accent-primary); color: #fff;"
+      >
+        <Icon name="whatsapp" class="w-4 h-4" />
+        <span>WhatsApp</span>
+      </a>
+    )}
 
     <style>
       .theme-icon-light { display: none; }

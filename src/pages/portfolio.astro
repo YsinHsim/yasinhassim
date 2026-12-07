@@ -57,6 +57,22 @@ const videos = projects.flatMap((p) => (p.video ? [p.video] : []));
               <a href={`/work/${p.slug}`}>{p.name}</a>
             </h3>
             <p class="mt-4 text-secondary">{p.description}</p>
+            {p.outcome && (
+              <dl class="mt-5 space-y-2 border-t rule pt-4 text-xs sm:text-sm">
+                <div>
+                  <dt class="inline font-mono uppercase tracking-wider text-[0.65rem] text-muted">Problem: </dt>
+                  <dd class="inline text-secondary">{p.outcome.problem}</dd>
+                </div>
+                <div>
+                  <dt class="inline font-mono uppercase tracking-wider text-[0.65rem] text-muted">Solution: </dt>
+                  <dd class="inline text-secondary">{p.outcome.solution}</dd>
+                </div>
+                <div>
+                  <dt class="inline font-mono uppercase tracking-wider text-[0.65rem] text-accent">Result: </dt>
+                  <dd class="inline font-medium text-primary">{p.outcome.result}</dd>
+                </div>
+              </dl>
+            )}
             {p.note && <p class="mt-3 text-sm text-muted">{p.note}</p>}
           </div>
           <div class="flex flex-wrap gap-1.5">

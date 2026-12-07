@@ -55,6 +55,23 @@ const { project, previous, next } = Astro.props;
       <BrowserFrame src={project.cover} alt={`Screenshot of ${project.name}`} host={new URL(project.href).hostname} name={project.name} eager />
     </div>
 
+    {project.outcome && (
+      <div class="mt-10 grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <div class="tile">
+          <p class="eyebrow">01 · Problem</p>
+          <p class="mt-3 text-sm leading-relaxed text-secondary">{project.outcome.problem}</p>
+        </div>
+        <div class="tile">
+          <p class="eyebrow">02 · Solution</p>
+          <p class="mt-3 text-sm leading-relaxed text-secondary">{project.outcome.solution}</p>
+        </div>
+        <div class="tile">
+          <p class="eyebrow text-accent">03 · Result</p>
+          <p class="mt-3 text-sm leading-relaxed font-medium text-primary">{project.outcome.result}</p>
+        </div>
+      </div>
+    )}
+
     {project.role && (
       <div class="mt-8 border-y rule py-5">
         <p class="eyebrow">My role</p>
